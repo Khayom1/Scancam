@@ -16,7 +16,7 @@ function analyze(landmarks,previous){
 }
 class GestureEngine{constructor(){this.state={pinch:false};this.cursor=null;this.candidate="";this.candidateFrames=0;this.missing=0}
  update(landmarks){if(!landmarks){this.missing++;if(this.missing>3){this.state={pinch:false};this.candidate="";this.candidateFrames=0}return {valid:false,missing:true,release:this.missing===1}}
- this.missing=0;const r=analyze(landmarks,this.state);if(!r.valid)return r;
+ this.missing=0;const r=analyze(landmarks,this.state);if(!r.valid){const was=this.state.pinch;this.state={pinch:false};this.cursor=null;this.candidate="";this.candidateFrames=0;return {...r,release:was,pinch:false,stable:false,stableFrames:0}}
  if(!this.cursor)this.cursor={...r.cursor};else{this.cursor.x+=.34*(r.cursor.x-this.cursor.x);this.cursor.y+=.34*(r.cursor.y-this.cursor.y)}
  if(r.gesture===this.candidate)this.candidateFrames++;else{this.candidate=r.gesture;this.candidateFrames=1}
  const stable=this.candidateFrames>=3,was=this.state.pinch;if(stable)this.state.pinch=r.pinch;
