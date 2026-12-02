@@ -33,5 +33,5 @@
 - **Files changed:** gesture-core.js resets candidate-frame history, cursor and pinch state on invalid landmarks; index.html clears the stale overlay/cursor/action target and returns object controls to neutral; tests/gesture-core.test.cjs adds regressions for interrupted stability and fail-closed pinch release.
 - **Rationale:** The previous engine returned early on invalid landmark arrays without clearing the candidate streak. Non-consecutive valid frames could therefore satisfy the three-frame stability gate, and an active pinch could remain latched.
 - **Validation:** Existing gesture-core test script and two new regression scenarios passed locally under Node.js 22 (2 test files, 2/2 Node test suites). Browser/device camera behavior was not exercised.
-- **Commit accounting:** Implementation commit SHA and PR URL will be appended after GitHub confirms them.
+- **Commit accounting:** Verified implementation commit: `c7966b6e43302011109c7649fed84aa2e0a095f0`. Open review: https://github.com/Khayom1/Scancam/pull/1 (not merged; do not count it as a default-branch contribution yet).
 - **Handoff:** Review the branch before merging. Real-device Android/browser camera tests remain outstanding; do not claim device validation.
