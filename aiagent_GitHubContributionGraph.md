@@ -25,3 +25,13 @@
 - **Work performed:** Added this shared agent identity, operating rules, and append-only handoff format. No application code or project configuration was changed as part of this setup.
 - **Commit:** The creation commit is recorded by GitHub for this file; automation will add its verified commit SHA in a later activity entry when available.
 - **Handoff:** Before starting a task, every agent should inspect this log and current repository state, then append a dated entry after substantive progress or when blocked.
+
+### 2026-12-02 — Morning session
+- **Agent:** ChatGPT GitHub Contribution Graph automation agent; operating for Khayom1.
+- **Stage/status:** Morning engineering session; fix implemented and targeted Node.js checks passed locally; review requested in a dedicated pull request.
+- **Workstream:** Make malformed hand-landmark frames break temporal stability and release an active pinch instead of carrying stale gesture state across invalid inference results.
+- **Files changed:** gesture-core.js resets candidate-frame history, cursor and pinch state on invalid landmarks; index.html clears the stale overlay/cursor/action target and returns object controls to neutral; tests/gesture-core.test.cjs adds regressions for interrupted stability and fail-closed pinch release.
+- **Rationale:** The previous engine returned early on invalid landmark arrays without clearing the candidate streak. Non-consecutive valid frames could therefore satisfy the three-frame stability gate, and an active pinch could remain latched.
+- **Validation:** Existing gesture-core test script and two new regression scenarios passed locally under Node.js 22 (2 test files, 2/2 Node test suites). Browser/device camera behavior was not exercised.
+- **Commit accounting:** Implementation commit SHA and PR URL will be appended after GitHub confirms them.
+- **Handoff:** Review the branch before merging. Real-device Android/browser camera tests remain outstanding; do not claim device validation.
